@@ -37,7 +37,9 @@
 #include "hardware/timer.h" 
 #include "roster_transfer.h"
 #include "withrottle_if.h"
-
+#include "turnouts_transfer.h"
+#include "turnouts_blob.h"
+    
 static const char *TAG = "bidib_client_parser";
 
 // ─── Variables globales ───────────────────────────────────────────────────────
@@ -463,6 +465,8 @@ static uint8_t process_bidib_message(uint8_t *bidib_rx_msg) {
                         // (fonctionnalité "username" NODE_INFO, à faire avec le collègue)
                     } else if (ns == BIDIB_STRING_NAMESPACE_ROSTER) {
                         roster_transfer_handle_chunk(id, &msg_type[4], sz);
+                    } else if (ns == BIDIB_STRING_NAMESPACE_TURNOUTS) {
+                        turnouts_transfer_handle_chunk(id, &msg_type[4], sz);
                     } else {
                         LOG_WARN(TAG, "MSG_STRING_SET ignored (ns=0x%02x id=%u)",
                                 ns, id);

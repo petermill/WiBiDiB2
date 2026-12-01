@@ -36,7 +36,7 @@ int main(void)
     sleep_ms(100);
          }
 printf("USB connected, starting init...\n");
-    LOG_INFO(TAG,"=== WI_BIDIB_ED Pico 2W v0.2 ===");
+    LOG_INFO(TAG, "=== WI_BIDIB_ED Pico 2W v0.2 build " __DATE__ " " __TIME__ " ===");
     stdio_flush();
 printf("[roster] sizeof(roster_t)=%u, MAX_ENTRIES=%u\n",
        (unsigned)sizeof(roster_t), (unsigned)ROSTER_MAX_ENTRIES);
@@ -57,7 +57,7 @@ printf("[roster] sizeof(roster_t)=%u, MAX_ENTRIES=%u\n",
             if (!tcp_server_init()) {
                 printf("TCP server ERREUR\n");
             } else {
-                LOG_INFO(TAG,"WiFi AP + TCP OK — SSID:myssid port:5550");
+                LOG_INFO(TAG,"WiFi AP + TCP OK — SSID:%s port:5550", WIFI_SSID);
             }
             // mDNS : advertise the WiThrottle service → Engine Driver discovery
               mdns_init(ap_netif);
