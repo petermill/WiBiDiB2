@@ -130,13 +130,7 @@ and for the turnout list `turn_xfer` (`transfert aiguillages`, `aiguillages recu
 
 ## Known limitations
 
-- When an accessory order is dropped (no `SYS_ENABLE`), the Pico still sends an optimistic `PTA` to
-  Engine Driver: the displayed state may then be wrong. Planned fix: confirm only if the order was really sent.
-- The turnout list received from the Command Station has been tested **on a PC** (protocol, lost echo, corrupted
-  chunk, 32 turnouts) but **not yet on the hardware**; the *inverted* option in particular is to be checked on the layout.
-- The turnout list is not saved in flash, and a throttle already connected only sees a new list at its next connection.
-- The display of function states in Engine Driver after a reconnection still needs improvement.
-- Hosts other than BiDiB-Wizard (Rocrail, iTrain): **not tested**.
+- The turnout list received from the Command Station has been tested on a PC (protocol, lost echo, corrupted chunk, 32 turnouts) and on the layout (list, commands, state feedback, inverted option).
 
 ## Planned improvements
 
@@ -147,7 +141,7 @@ and for the turnout list `turn_xfer` (`transfert aiguillages`, `aiguillages recu
 - [ ] Optional **per-device password** derived from the Pico's unique ID, so that units do not share one password.
 - [ ] **Turnout feedback only when the order was sent**: make `bidib_send_cs_accessory()` report whether the order
   left, and send the `PTA` confirmation to the throttles only in that case.
-- [x] **Turnouts from the Roster program** instead of the fixed 4-entry table (implemented; hardware test pending).
+- [x] **Turnouts from the Roster program** instead of the fixed 4-entry table (implemented and tested on the layout).
 - [ ] Save the turnout list in flash too, so that it survives a Pico reset without the Command Station.
 - [ ] Function-state display in Engine Driver after a reconnection.
 - [ ] Test with other hosts (Rocrail, iTrain) in place of BiDiB-Wizard.
